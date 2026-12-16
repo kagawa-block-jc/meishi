@@ -371,9 +371,9 @@ function data(){
 function review(){
   var d=data(),E='（空欄：名刺に載りません）',O='（事務局で入れます）';
   function sec(t,i,rows,pre){return'<div class="sec"><h3>'+t+'</h3><button type="button" class="mini" data-go="'+i+'">直す</button></div>'+(pre||'')+'<table>'+rows.map(function(r){var non=!r[1];return'<tr><th scope="row">'+r[0]+'</th><td'+(non?' class="non"':'')+'>'+esc(r[1]||r[2]||E)+'</td></tr>'}).join('')+'</table>'}
-  $('review').innerHTML=sec('おもて面',0,[['氏名',d.name],['地区・ブロック名',fixed.bloc],['役職',d.post]].concat(d.post==='委員長'?[['委員会名',d.committee]]:[],[['所属LOM',d.lom],['携帯電話番号',d.mobile],['メールアドレス',d.email],['事務局','〒'+fixed.officeZip+' '+fixed.officeAddr+'　TEL '+fixed.officeTel+'　FAX '+fixed.officeFax]]))
+  $('review').innerHTML=sec('おもて面',0,[['氏名',d.name],['地区・ブロック名',fixed.bloc],['役職',d.post]].concat(d.post==='委員長'?[['委員会名',d.committee]]:[],[['所属LOM',d.lom],['携帯電話番号',d.mobile],['メールアドレス',d.email],['事務局（全員共通）','〒'+fixed.officeZip+' '+fixed.officeAddr+'　TEL '+fixed.officeTel+'　FAX '+fixed.officeFax]]))
    +sec('勤務先',1,[['勤務先名',d.company],['肩書き',d.companyPost],['郵便番号',d.companyZip],['住所',d.companyAddr],['TEL',d.companyTel],['FAX',d.companyFax]])
-   +sec('うら面（英語）',2,[['氏名',d.nameEn],['ニックネーム',d.nickEn],['ブロック名',fixed.blocEn]].concat(d.committee?[['委員会名',d.committeeEn,O]]:[],[['役職',d.postEn,O],['携帯電話番号',intl(d.mobile)],['メールアドレス',d.email],['事務局',fixed.officeZip+'　'+fixed.officeAddrEn+'　Tel '+intl(fixed.officeTel)+'　Fax '+intl(fixed.officeFax)]]))
+   +sec('うら面（英語）',2,[['氏名',d.nameEn],['ニックネーム',d.nickEn],['ブロック名',fixed.blocEn]].concat(d.committee?[['委員会名',d.committeeEn,O]]:[],[['役職',d.postEn,O],['携帯電話番号',intl(d.mobile)],['メールアドレス',d.email],['事務局（全員共通）',fixed.officeZip+'　'+fixed.officeAddrEn+'　Tel '+intl(fixed.officeTel)+'　Fax '+intl(fixed.officeFax)]]))
    +sec('顔写真',3,[['顔写真',d.photo==='後で送る'?'後で事務局へ送る':d.photo]],d.photo==='写真を載せる'&&img?'<img class="face" style="margin:10px 0 4px" alt="名刺に入る顔写真" src="'+cropped(400)+'">':'')
    +sec('注文・控え',4,[['注文枚数',d.qty],['必要希望日',d.needBy],['控えの送り先',d.copyTo]].concat(d.note?[['連絡事項',d.note]]:[]));
   [].forEach.call($('review').querySelectorAll('[data-go]'),function(b){b.onclick=function(){if(sending)return;fromReview=true;show(+b.getAttribute('data-go'))}});
